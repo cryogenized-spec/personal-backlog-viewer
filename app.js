@@ -38,13 +38,16 @@ function setFeedback(message,error=false){$('sourceFeedback').textContent=messag
 function cache(d,m){canvas=validate(d);meta={...m,at:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify({canvas,meta}));showNotice('');}catch{showNotice('Device storage is unavailable. This copy will not persist offline.','error');}render();}
 function readCache(){try{const raw=localStorage.getItem(key);if(raw){const saved=JSON.parse(raw);canvas=validate(saved.canvas);meta=saved.meta||{};}}catch{showNotice('The cached board could not be opened. Load a fresh copy.','error');}}
 function network(){const online=navigator.onLine;$('netStatus').classList.toggle('offline',!online);$('netStatus').lastChild.textContent=online?' Online':' Offline';$('refreshBtn').disabled=!online;}
-function openSettings(){if(meta.repo)$('repoInput').value=meta.repo;if(meta.path)$('pathInput').value=meta.path;if(!$('pathInput').value)$('pathInput').value='Personal Backlog.canvas';setFeedback('');$('settings').showModal();}
+const defaultRepo='cryogenized-spec/personal-backlog', defaultPath='Personal Backlog.canvas';
+function showSourceName(){$('sourceRepository').textContent=$('repoInput').value.trim()||defaultRepo;}
+function openSettings(){$('repoInput').value=meta.repo||defaultRepo;$('pathInput').value=meta.path||defaultPath;showSourceName();$('tokenInput').value='';setFeedback('');$('settings').showModal();}
+$('repoInput').addEventListener('input',showSourceName);
 async function loadRemote(repo,path,auth){
  if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo))throw new Error('Enter a repository as owner/name.');
  if(!path||path.split('/').some(s=>!s||s==='..'||s==='.'))throw new Error('Enter a valid Canvas file path.');
- if(!auth)throw new Error('Enter a read-only GitHub token.');
+ if(!auth)throw new Error('Enter your GitHub access token.');
  const endpoint='https://api.github.com/repos/'+repo.split('/').map(encodeURIComponent).join('/')+'/contents/'+path.split('/').map(encodeURIComponent).join('/');
- const r=await fetch(endpoint,{headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+auth,'X-GitHub-Api-Version':'2022-11-28'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+ const r=await fetch(endpoint,{headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+auth,'X-GitHub-Api-Version':'2022-11-28'},cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
  if(!r.ok)throw new Error(r.status===404?'Repository or file not found, or access was not granted.':'GitHub returned HTTP '+r.status+'. Check token access and try again.');
  const d=validate(await r.json());cache(d,{kind:'github',repo,path});token=auth;$('refreshBtn').hidden=false;
 }
@@ -53,7 +56,7 @@ $('searchInput').addEventListener('input',render);
 $('connectBtn').addEventListener('click',async()=>{const b=$('connectBtn');b.disabled=true;setFeedback('Loading from GitHub…');try{await loadRemote($('repoInput').value.trim(),$('pathInput').value.trim(),$('tokenInput').value.trim());$('tokenInput').value='';$('settings').close();}catch(e){setFeedback(e.message,true);}finally{b.disabled=false;}});
 $('refreshBtn').addEventListener('click',async()=>{if(!token){openSettings();return;}const b=$('refreshBtn');b.disabled=true;try{await loadRemote(meta.repo,meta.path,token);}catch(e){showNotice(e.message+' Your cached board is unchanged.','error');}finally{b.disabled=false;}});
 $('fileInput').addEventListener('change',async()=>{const f=$('fileInput').files[0];if(!f)return;try{if(f.size>10000000)throw new Error('Canvas file is too large.');cache(validate(JSON.parse(await f.text())),{kind:'file',name:f.name});token='';$('refreshBtn').hidden=true;$('tokenInput').value='';$('settings').close();}catch(e){setFeedback(e.message,true);}finally{$('fileInput').value='';}});
-$('clearBtn').addEventListener('click',()=>{try{localStorage.removeItem(key);}catch{}canvas=null;meta={};token='';$('tokenInput').value='';$('repoInput').value='';$('pathInput').value='';$('refreshBtn').hidden=true;showNotice('');render();$('settings').close();});
+$('clearBtn').addEventListener('click',()=>{try{localStorage.removeItem(key);}catch{}canvas=null;meta={};token='';$('tokenInput').value='';$('repoInput').value=defaultRepo;$('pathInput').value=defaultPath;showSourceName();$('refreshBtn').hidden=true;showNotice('');render();$('settings').close();});
 window.addEventListener('online',network);window.addEventListener('offline',network);
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false;});
 $('installBtn').addEventListener('click',async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('installBtn').hidden=true;}});

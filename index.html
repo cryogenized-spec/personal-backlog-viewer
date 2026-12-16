@@ -14,18 +14,21 @@
 <div id="notice" class="notice" role="status" hidden></div>
 <div class="toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Find a task…" aria-label="Find a task"></label><button class="ghost" id="refreshBtn" hidden>Refresh</button><span id="lastSync" class="last-sync">No board loaded</span></div>
 <nav id="laneNav" aria-label="Board columns" class="lane-nav" hidden></nav>
-<section id="empty" class="empty"><div class="empty-icon">▥</div><h2>Bring your Kanban with you.</h2><p>Open a Canvas file or connect to its private GitHub repository. Your last loaded board stays on this device, ready to view offline.</p><button class="primary" id="emptyConnect">Load a board</button></section>
+<section id="empty" class="empty"><div class="empty-icon">▥</div><h2>Bring your Kanban with you.</h2><p>Open a Canvas file or connect to its private GitHub repository. Your last loaded board stays on this device, ready to view offline.</p><button class="primary" id="emptyConnect">Connect to GitHub</button></section>
 <section id="board" class="board" aria-label="Kanban columns" hidden></section>
 </main>
 <footer><span>Canvas viewer · Offline-ready</span><span id="footerSource">Local device only</span></footer>
 </div>
 <dialog id="settings"><form method="dialog" class="dialog-head"><div><h2>Board source</h2><p>Load your own Canvas; no task data is published here.</p></div><button class="ghost close" aria-label="Close">×</button></form>
 <div class="dialog-body">
-<section><h3>Private GitHub repository</h3><p>Use a fine-grained GitHub token with read-only Contents access to this one repository. The token is held in memory only and goes directly to GitHub.</p>
-<label>Repository<input id="repoInput" placeholder="owner/repository" autocomplete="off" spellcheck="false"></label>
-<label>Canvas file path<input id="pathInput" placeholder="Personal Backlog.canvas" autocomplete="off" spellcheck="false"></label>
-<label>Read-only token<input type="password" id="tokenInput" autocomplete="off" placeholder="GitHub access token"></label>
-<button class="primary stretch" id="connectBtn">Load from GitHub</button><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="help-link">Create a fine-grained token ↗</a></section>
+<section><h3>Connect to GitHub</h3><p id="sourceRepository">cryogenized-spec / personal-backlog</p>
+<label for="tokenInput">GitHub access token<input type="password" id="tokenInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your token here"></label>
+<button class="primary stretch" id="connectBtn">Connect and load board</button>
+<p>Your token goes directly to GitHub and is kept only in memory. Read-only Contents access is sufficient to view your board.</p>
+<details class="source-details"><summary>Repository and file</summary>
+<label>Repository<input id="repoInput" value="cryogenized-spec/personal-backlog" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>Canvas file path<input id="pathInput" value="Personal Backlog.canvas" autocomplete="off" spellcheck="false"></label></details>
+<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="help-link">Create a fine-grained token ↗</a></section>
 <div class="separator"></div>
 <section><h3>Import a Canvas file</h3><p>Open a previously downloaded .canvas file. It stays on this device.</p><label class="import"><input id="fileInput" type="file" accept=".canvas,application/json,.json"><span>Select Canvas file</span></label></section>
 <div class="separator"></div>

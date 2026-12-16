@@ -4,7 +4,7 @@ A lightweight, read-only Obsidian Canvas viewer. Static HTML, CSS and JavaScript
 
 ## Usage
 
-- Open the hosted viewer and use **Source** to import a downloaded .canvas file, or connect directly to GitHub with a fine-grained token restricted to read-only Contents access to the board repository.
+- Open the hosted viewer, select **Connect to GitHub**, then paste a fine-grained GitHub token. The Personal repository and Canvas file are prefilled; the **Repository and file** section permits changing the source. Read-only Contents access is sufficient for this viewer. You can also import a downloaded .canvas file from **Source**.
 - The token is kept only in the open page's memory; the browser sends it directly to api.github.com. No token is stored in local storage or the service-worker cache.
 - The imported or retrieved Canvas is cached in browser localStorage for offline viewing. Clear the cached board via Source if using a shared device.
 - Install via the browser's Install/Add to Home screen menu after loading the app online. Offline mode displays the last loaded board, not live repository updates.
