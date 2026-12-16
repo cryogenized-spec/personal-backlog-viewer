@@ -1,4 +1,4 @@
-# Backlog · Pocket workspace
+# ORDOS · Personal Kanban
 
 A lightweight, read-only Obsidian Canvas viewer. Static HTML, CSS and JavaScript only; no dependencies, analytics, external assets, or backend. It never bundles task data or credentials.
 
@@ -13,3 +13,7 @@ A lightweight, read-only Obsidian Canvas viewer. Static HTML, CSS and JavaScript
 
 For local testing, serve the directory using an HTTP server on localhost.
 
+
+## Typography
+
+ORDOS Display is a renamed uppercase ASCII (A–Z) WOFF subset of Uncial Antiqua by Astigmatic, licensed under the SIL Open Font License 1.1; see fonts/OFL-UncialAntiqua.txt. The full font is not bundled.

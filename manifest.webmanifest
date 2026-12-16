@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "Backlog · Pocket workspace",
-  "short_name": "Backlog",
-  "description": "Offline-ready private Canvas viewer",
+  "name": "ORDOS \u00b7 Personal Kanban",
+  "short_name": "ORDOS",
+  "description": "Offline-ready private personal Kanban",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#101917",
-  "theme_color": "#101917",
+  "background_color": "#eff6fc",
+  "theme_color": "#e6f1fa",
   "icons": [
     {
       "src": "./icon-192.png",

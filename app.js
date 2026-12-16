@@ -11,10 +11,10 @@ function validate(d){if(!d||!Array.isArray(d.nodes)||!Array.isArray(d.edges))thr
 function color(n,i){const c=String(n.color||'');return /^#[0-9a-f]{6}$/i.test(c)?c:obsidianColors[c]||defaultColors[i%defaultColors.length];}
 function groups(d){const all=d.nodes.filter(n=>n.type==='group').sort((a,b)=>a.x-b.x || a.y-b.y);return all.map((g,i)=>{const inside=d.nodes.filter(n=>n.type==='text'&&n.x+n.width/2>=g.x&&n.x+n.width/2<=g.x+g.width&&n.y+n.height/2>=g.y&&n.y+n.height/2<=g.y+g.height).sort((a,b)=>a.y-b.y||a.x-b.x);const hints=inside.filter(n=>/^hint[-_]/i.test(n.id));return {id:g.id,label:g.label||'Column '+(i+1),color:color(g,i),hint:hints.map(n=>clean(n.text)).join('\n'),cards:inside.filter(n=>!/^hint[-_]/i.test(n.id))};});}
 function render(){
- if(!canvas){$('board').hidden=true;$('laneNav').hidden=true;$('empty').hidden=false;$('openCount').textContent='—';$('doneCount').textContent='—';$('lastSync').textContent='No board loaded';$('footerSource').textContent='Local device only';$('boardName').textContent='Personal backlog';$('boardSubtitle').textContent='Your Canvas, wherever you are.';return;}
+ if(!canvas){$('board').hidden=true;$('laneNav').hidden=true;$('empty').hidden=false;$('openCount').textContent='—';$('doneCount').textContent='—';$('lastSync').textContent='No board loaded';$('footerSource').textContent='Local device only';$('boardName').textContent='Personal Kanban';$('boardSubtitle').textContent='Your tasks, wherever you are.';return;}
  const lanes=groups(canvas);if(!lanes.length){showNotice('No group columns were found in this Canvas.','error');}
  const heading=canvas.nodes.find(n=>n.type==='text'&&/heading|title/i.test(n.id));const headingLines=heading?clean(heading.text).split('\n').filter(s=>s.trim()):[];
- $('boardName').textContent=headingLines[0]||'Personal backlog';$('boardSubtitle').textContent=headingLines.slice(1).join(' · ')||'Your Canvas, wherever you are.';
+ $('boardName').textContent=(headingLines[0]||'Personal Kanban').replace(/\bbacklog\b/ig,'Kanban');$('boardSubtitle').textContent=headingLines.slice(1).join(' · ')||'Your tasks, wherever you are.';
  const done=lanes.filter(l=>/^(done|completed|complete|closed)$/i.test(l.label.trim())).reduce((s,l)=>s+l.cards.length,0);
  const total=lanes.reduce((s,l)=>s+l.cards.length,0);$('openCount').textContent=String(total-done);$('doneCount').textContent=String(done);
  $('empty').hidden=true;$('board').hidden=false;$('laneNav').hidden=false;
